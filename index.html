@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shafaana Khaalida — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#e8f4f0;--card:#ffffff;--accent:#1D9E75;--dark:#085041;--mid:#0F6E56;
+  --border:#c5e8d8;--muted:#5F5E5A;--light:#e1f5ee;
+  --pill-blue:#d0e8fb;--pill-blue-text:#0C447C;
+  --pill-amber:#fef0d0;--pill-amber-text:#633806;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;border-bottom:0.5px solid var(--border);height:58px;display:flex;align-items:center;padding:0 40px;justify-content:space-between;}
+.nav-logo{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;color:var(--dark);}
+.nav-logo span{color:var(--accent);}
+.nav-right{display:flex;align-items:center;gap:24px;margin-left:auto;}
+.nav-links{display:flex;gap:22px;}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.nav-resume{background:var(--dark);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--dark);border-radius:2px;display:block;}
+.mobile-menu{display:none;position:fixed;top:58px;left:0;right:0;background:#fff;border-bottom:0.5px solid var(--border);padding:20px 32px;z-index:99;flex-direction:column;gap:16px;}
+.mobile-menu a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:0.5px solid var(--light);}
+.mobile-menu.open{display:flex;}
+
+/* SECTIONS - each fits viewport */
+section{height:100vh;display:flex;align-items:center;padding:58px 40px 0;}
+.container{max-width:1100px;margin:0 auto;width:100%;}
+.section-label{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.section-title{font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;color:var(--dark);margin-bottom:5px;letter-spacing:-0.5px;}
+.section-title span{color:var(--accent);}
+.section-underline{width:36px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:24px;}
+
+/* HERO */
+#hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:58px 32px 0;position:relative;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;opacity:0.14;pointer-events:none;}
+.blob1{width:380px;height:380px;background:var(--accent);top:-100px;right:-80px;animation:float1 8s ease-in-out infinite;}
+.blob2{width:220px;height:220px;background:#5DCAA5;bottom:-60px;left:-50px;animation:float2 10s ease-in-out infinite;}
+.blob3{width:140px;height:140px;background:#9FE1CB;top:120px;left:100px;animation:float1 12s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+@keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(16px);}}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:#d0f0e4;color:var(--dark);font-size:11px;font-weight:600;padding:6px 14px;border-radius:20px;margin-bottom:18px;letter-spacing:0.3px;}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.hero-name{font-family:'Outfit',sans-serif;font-size:56px;font-weight:700;color:var(--dark);line-height:1.05;margin-bottom:8px;letter-spacing:-2px;}
+.hero-name span{color:var(--accent);}
+.hero-title{font-size:16px;color:var(--mid);font-weight:500;margin-bottom:10px;}
+.hero-tagline{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:28px;max-width:400px;}
+.btn-row{display:flex;gap:12px;justify-content:center;margin-bottom:28px;flex-wrap:wrap;}
+.btn-dark{background:var(--dark);color:#fff;border:none;padding:11px 22px;border-radius:10px;font-size:13px;font-family:'Inter',sans-serif;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;transition:opacity 0.2s;}
+.btn-dark:hover{opacity:0.88;}
+.btn-outline{background:#fff;color:var(--dark);border:1.5px solid var(--dark);padding:10px 20px;border-radius:10px;font-size:13px;font-family:'Inter',sans-serif;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all 0.2s;}
+.btn-outline:hover{background:var(--light);}
+.social-row{display:flex;gap:10px;justify-content:center;margin-bottom:14px;}
+.social-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--mid);cursor:pointer;transition:border-color 0.2s;text-decoration:none;}
+.social-btn:hover{border-color:var(--accent);}
+.location-row{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:#888780;}
+
+/* ABOUT */
+#about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;}
+.about-text p{font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:12px;}
+.about-text p strong{color:var(--dark);}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.astat{background:var(--bg);border-radius:12px;border:0.5px solid var(--border);padding:16px 18px;}
+.astat-val{font-family:'Outfit',sans-serif;font-size:26px;font-weight:700;color:var(--dark);margin-bottom:2px;}
+.astat-lbl{font-size:11px;color:var(--muted);}
+
+/* SKILLS */
+#skills{}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.skill-card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;}
+.skill-card-title{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;}
+.pill{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.pill-teal{background:var(--light);color:var(--dark);}
+.pill-blue{background:var(--pill-blue);color:var(--pill-blue-text);}
+.pill-amber{background:var(--pill-amber);color:var(--pill-amber-text);}
+.pill-pink{background:#fbeaf0;color:#72243e;}
+.pill-gray{background:#f1efe8;color:#444441;}
+
+/* PROJECTS */
+#projects{background:#fff;}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.proj-card{background:var(--bg);border:0.5px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform 0.2s,border-color 0.2s;}
+.proj-card:hover{transform:translateY(-3px);border-color:var(--accent);}
+.proj-icon{width:36px;height:36px;border-radius:9px;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--accent);}
+.proj-date{font-size:10px;color:var(--muted);}
+.proj-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--dark);line-height:1.3;}
+.proj-desc{font-size:11px;color:var(--muted);line-height:1.65;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.proj-tag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;}
+.proj-footer{margin-top:auto;padding-top:8px;border-top:0.5px solid var(--border);}
+.proj-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--accent);text-decoration:none;font-weight:500;}
+
+/* BLOG */
+#blog{}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.blog-card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;}
+.blog-badge{display:inline-flex;align-items:center;gap:5px;background:var(--light);color:var(--mid);font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;width:fit-content;}
+.blog-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--dark);line-height:1.4;}
+.blog-desc{font-size:12px;color:var(--muted);line-height:1.65;}
+.blog-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#bbb;margin-top:auto;padding-top:8px;border-top:0.5px solid var(--border);cursor:not-allowed;}
+
+/* EXPERIENCE */
+#experience{background:#fff;}
+.timeline{display:flex;flex-direction:column;position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:1.5px;background:var(--border);}
+.tl-item{position:relative;padding-bottom:28px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent);}
+.tl-card{background:var(--bg);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;}
+.tl-date{font-size:11px;color:var(--accent);font-weight:600;margin-bottom:3px;}
+.tl-role{font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;color:var(--dark);margin-bottom:1px;}
+.tl-org{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.tl-desc{font-size:12px;color:var(--muted);line-height:1.75;}
+
+/* EDUCATION */
+#education{}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+.edu-card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:18px 20px;}
+.edu-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.edu-icon{width:40px;height:40px;border-radius:11px;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;}
+.edu-name{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--dark);}
+.edu-sub{font-size:11px;color:var(--muted);}
+.edu-rows{display:flex;flex-direction:column;gap:6px;}
+.edu-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--light);}
+.edu-row:last-child{border-bottom:none;}
+.edu-row-lbl{color:var(--muted);}
+.edu-row-val{color:var(--dark);font-weight:500;}
+.certs-col{display:flex;flex-direction:column;gap:10px;}
+.cert-card{background:var(--card);border:0.5px solid var(--border);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.cert-icon{width:34px;height:34px;border-radius:9px;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;}
+.cert-name{font-size:12px;font-weight:500;color:var(--dark);margin-bottom:2px;}
+.cert-org{font-size:11px;color:var(--muted);}
+
+/* CONTACT */
+#contact{}
+.contact-wrap{width:100%;}
+.contact-sub{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:24px;}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+
+/* Open to work — LEFT CARD */
+.otw-card{background:var(--dark);border-radius:16px;padding:28px 28px;display:flex;flex-direction:column;justify-content:space-between;height:100%;}
+.otw-label{font-size:10px;color:#5DCAA5;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.otw-title{font-family:'Outfit',sans-serif;font-size:26px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px;}
+.otw-sub{font-size:12px;color:#9FE1CB;margin-bottom:20px;}
+.otw-icons{display:flex;gap:10px;margin-bottom:20px;}
+.otw-icon-btn{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;transition:background 0.2s;}
+.otw-icon-btn:hover{background:rgba(255,255,255,0.2);}
+.otw-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.otw-tag{font-size:11px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,0.12);color:#9FE1CB;font-weight:500;}
+
+/* Contact form — RIGHT CARD */
+.contact-form-card{background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:28px;}
+.cf-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.cf-label{font-size:11px;font-weight:600;color:var(--mid);letter-spacing:0.3px;text-transform:uppercase;}
+.cf-input{background:var(--bg);border:0.5px solid var(--border);border-radius:9px;padding:11px 14px;font-size:13px;font-family:'Inter',sans-serif;color:var(--dark);outline:none;transition:border-color 0.2s;}
+.cf-input:focus{border-color:var(--accent);}
+.cf-input::placeholder{color:#aaa;}
+.cf-submit{background:var(--dark);color:#fff;border:none;padding:13px;border-radius:10px;font-size:13px;font-family:'Inter',sans-serif;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;transition:opacity 0.2s;}
+.cf-submit:hover{opacity:0.88;}
+#cf-msg{display:none;margin-top:10px;font-size:12px;text-align:center;}
+
+/* FOOTER */
+footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .proj-grid,.blog-grid,.about-grid,.edu-grid,.skills-grid,.contact-layout{grid-template-columns:1fr;}
+  section{height:auto;min-height:100vh;padding:80px 24px 40px;}
+}
+@media(max-width:640px){
+  nav{padding:0 20px;}
+  .nav-links,.nav-resume{display:none;}
+  .hamburger{display:flex;}
+  .hero-name{font-size:38px;}
+  section{height:auto;min-height:100vh;padding:80px 20px 40px;}
+  footer{flex-direction:column;gap:8px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">Shafaana <span> Khaalida</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#blog">Blog</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-resume" onclick="window.open('#')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Resume
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#blog" onclick="closeMobile()">Blog</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="hero-badge"><div class="badge-dot"></div> Open to remote internships</div>
+  <div class="hero-name">Shafaana<br><span>Khaalida</span></div>
+  <div class="hero-title">Data Analyst Intern</div>
+  <div class="hero-tagline">Turning raw data into real decisions —<br>through Python, SQL, and Power BI.</div>
+  <div class="btn-row">
+    <button class="btn-dark" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      View projects
+    </button>
+    <button class="btn-outline" onclick="window.open('#')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download resume
+    </button>
+  </div>
+  <div class="social-row">
+    <a href="https://linkedin.com/in/shafaana-khaalida-a8816b372" target="_blank" class="social-btn" title="LinkedIn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/shafaana6" target="_blank" class="social-btn" title="GitHub">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <a href="mailto:khaalidashafaana@gmail.com" class="social-btn" title="Email">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+    </a>
+  </div>
+  <div class="location-row">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Ramanathapuram, Tamil Nadu, India
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container fade-in">
+    <div class="section-label">About me</div>
+    <div class="section-title">Who I <span>am</span></div>
+    <div class="section-underline"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>B.Tech Information Technology student</strong> at Mohamed Sathak Engineering College (Anna University, 2024–2028), specialising in Data Analytics with a CGPA of <strong>9.14/10.0</strong>.</p>
+        <p>I build end-to-end analytics pipelines — from raw data extraction and ETL to SQL databases and interactive Power BI dashboards. Skilled in <strong>Python, Pandas, MySQL, DAX, Tableau, and Excel</strong>, I enjoy turning messy datasets into clean, actionable insights.</p>
+        <p>I'm seeking a <strong>remote Data Analytics internship</strong> where I can apply my problem-solving and communication skills in real-world business environments. 📍 Ramanathapuram, Tamil Nadu.</p>
+      </div>
+      <div class="about-stats">
+        <div class="astat"><div class="astat-val">9.14</div><div class="astat-lbl">CGPA / 10.0</div></div>
+        <div class="astat"><div class="astat-val">3</div><div class="astat-lbl">End-to-end projects</div></div>
+        <div class="astat"><div class="astat-val">3</div><div class="astat-lbl">Certifications</div></div>
+        <div class="astat"><div class="astat-val">2</div><div class="astat-lbl">Simulations & training</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container fade-in">
+    <div class="section-label">What I work with</div>
+    <div class="section-title">Skills &amp; <span>Tools</span></div>
+    <div class="section-underline"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics &amp; BI
+        </div>
+        <div class="pills">
+          <span class="pill pill-teal">Power BI</span><span class="pill pill-teal">Tableau</span><span class="pill pill-teal">Excel</span><span class="pill pill-teal">EDA</span><span class="pill pill-teal">Statistical Analysis</span><span class="pill pill-teal">KPI Tracking</span><span class="pill pill-teal">Trend Analysis</span><span class="pill pill-teal">Data Visualization</span><span class="pill pill-teal">Dashboard Development</span><span class="pill pill-teal">Data Storytelling</span><span class="pill pill-teal">Pattern Recognition</span><span class="pill pill-teal">Anomaly Detection</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Programming
+        </div>
+        <div class="pills">
+          <span class="pill pill-blue">Python</span><span class="pill pill-blue">SQL</span><span class="pill pill-blue">Pandas</span><span class="pill pill-blue">NumPy</span><span class="pill pill-blue">DAX</span><span class="pill pill-blue">ETL Pipelines</span><span class="pill pill-blue">Data Wrangling</span><span class="pill pill-blue">Data Cleaning</span><span class="pill pill-blue">Data Preprocessing</span><span class="pill pill-blue">Data Validation</span><span class="pill pill-blue">Data Modeling</span><span class="pill pill-blue">Data Extraction</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Databases
+        </div>
+        <div class="pills">
+          <span class="pill pill-amber">MySQL</span><span class="pill pill-amber">MongoDB</span><span class="pill pill-amber">SQL Joins</span><span class="pill pill-amber">Subqueries</span><span class="pill pill-amber">Window Functions</span><span class="pill pill-amber">Stored Procedures</span><span class="pill pill-amber">Database Optimization</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          Tools &amp; Soft Skills
+        </div>
+        <div class="pills">
+          <span class="pill pill-pink">Git</span><span class="pill pill-pink">GitHub</span><span class="pill pill-pink">VS Code</span><span class="pill pill-pink">Jupyter Notebook</span><span class="pill pill-pink">MySQL Workbench</span><span class="pill pill-gray">Communication</span><span class="pill pill-gray">Team Collaboration</span><span class="pill pill-gray">Problem-Solving</span><span class="pill pill-gray">Attention to Detail</span><span class="pill pill-gray">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container fade-in">
+    <div class="section-label">What I've built</div>
+    <div class="section-title">My <span>Projects</span></div>
+    <div class="section-underline"></div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="proj-date">Jun 2026</div>
+        <div class="proj-title">End-to-End Cricket Data Analysis Platform</div>
+        <div class="proj-desc">ETL pipelines for 1,000+ Cricsheet JSON files → MySQL star schema. 15+ DAX KPIs in Power BI with trend analysis, cutting performance review time by ~25%.</div>
+        <div class="proj-tags">
+          <span class="proj-tag pill-teal pill">Python</span><span class="proj-tag pill-blue pill">SQL</span><span class="proj-tag pill-amber pill">Power BI</span><span class="proj-tag pill-amber pill">DAX</span>
+        </div>
+        <div class="proj-footer">
+          <a href="https://github.com/shafaana6/cricket-analysis-project" target="_blank" class="proj-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+        </div>
+        <div class="proj-date">May 2026</div>
+        <div class="proj-title">Urban Air Quality &amp; Public Health Impact Analyzer</div>
+        <div class="proj-desc">Resolved 15%+ data quality issues across 3,000+ records from 5 cities. Interactive Power BI dashboard with 6 pollution KPIs, reducing manual reporting time by ~30%.</div>
+        <div class="proj-tags">
+          <span class="proj-tag pill-teal pill">Python</span><span class="proj-tag pill-blue pill">SQL</span><span class="proj-tag pill-amber pill">Power BI</span><span class="proj-tag pill-amber pill">DAX</span>
+        </div>
+        <div class="proj-footer">
+          <a href="https://github.com/shafaana6/urban-air-quality" target="_blank" class="proj-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div class="proj-date">Nov 2025</div>
+        <div class="proj-title">Student Database Management System</div>
+        <div class="proj-desc">Normalized relational DB with SQL Joins, Subqueries, Stored Procedures managing 100+ student records. Automated CRUD reduced retrieval time by ~35%.</div>
+        <div class="proj-tags">
+          <span class="proj-tag pill-teal pill">Python</span><span class="proj-tag pill-blue pill">MySQL</span>
+        </div>
+        <div class="proj-footer">
+          <a href="https://github.com/shafaana6/academy-system-project" target="_blank" class="proj-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container fade-in">
+    <div class="section-label">Thoughts &amp; learnings</div>
+    <div class="section-title">My <span>Blog</span></div>
+    <div class="section-underline"></div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-badge">⏳ Coming soon</div>
+        <div class="blog-title">How I Built an End-to-End IPL Dashboard</div>
+        <div class="blog-desc">A deep dive into ETL pipelines, MySQL star schema design, and DAX measures in Power BI — from 1,000+ JSON files to a live dashboard.</div>
+        <div class="blog-btn">🔒 Read article</div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-badge">⏳ Coming soon</div>
+        <div class="blog-title">SQL Tips Every Beginner Data Analyst Needs</div>
+        <div class="blog-desc">Window functions, joins, and subquery patterns I use in every project — explained with real examples from my own datasets.</div>
+        <div class="blog-btn">🔒 Read article</div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-badge">⏳ Coming soon</div>
+        <div class="blog-title">My Internship Search as a Student Analyst</div>
+        <div class="blog-desc">Platforms, cold emails, ATS resumes — everything I learned while applying for remote Data Analytics internships as a second-year student.</div>
+        <div class="blog-btn">🔒 Read article</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container fade-in">
+    <div class="section-label">Where I've worked</div>
+    <div class="section-title">My <span>Experience</span></div>
+    <div class="section-underline"></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">Jun 2026</div>
+          <div class="tl-role">Data Analytics Job Simulation</div>
+          <div class="tl-org">Deloitte Australia — Forage</div>
+          <div class="tl-desc">Analyzed telemetry data from 4 global factories by building structured Tableau dashboards, reducing bottleneck identification time by ~30%. Conducted forensic pay-equity analysis using Excel across 5 job roles and 3 locations, improving classification accuracy by ~15%.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-date">Jan – Mar 2025</div>
+          <div class="tl-role">Full Stack Development Training</div>
+          <div class="tl-org">Elevance Skills Technology</div>
+          <div class="tl-desc">Developed 3 responsive web interfaces using HTML, CSS, and JavaScript. Independently learned DOM manipulation within a 3-month timeline, delivering dynamic UI components that improved page interaction efficiency by ~20%.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container fade-in">
+    <div class="section-label">Academic background</div>
+    <div class="section-title">Education &amp; <span>Certifications</span></div>
+    <div class="section-underline"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-header">
+          <div class="edu-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="edu-name">Mohamed Sathak Engineering College</div>
+            <div class="edu-sub">B.Tech Information Technology · Anna University · 2024–2028</div>
+          </div>
+        </div>
+        <div class="edu-rows">
+          <div class="edu-row"><span class="edu-row-lbl">CGPA</span><span class="edu-row-val">9.14 / 10.0</span></div>
+          <div class="edu-row"><span class="edu-row-lbl">HSC</span><span class="edu-row-val">89.1%</span></div>
+          <div class="edu-row"><span class="edu-row-lbl">SSLC</span><span class="edu-row-val">89.8%</span></div>
+          <div class="edu-row"><span class="edu-row-lbl">Coursework</span><span class="edu-row-val" style="text-align:right;font-size:11px;">DBMS · DSA · Statistics · Data Analytics · ML</span></div>
+          <div class="edu-row"><span class="edu-row-lbl">SIH</span><span class="edu-row-val" style="text-align:right;font-size:11px;">Led 5-member team at Smart India Hackathon</span></div>
+        </div>
+      </div>
+      <div class="certs-col">
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">Data Analytics Job Simulation</div>
+            <div class="cert-org">Deloitte Australia — Forage · Jun 2026</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">Power BI 21-Day Course</div>
+            <div class="cert-org">NoviTech · May 2026</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">30-Day Data Analytics Masterclass</div>
+            <div class="cert-org">NoviTech · May 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container fade-in">
+    <div class="contact-wrap">
+      <div class="section-label">Get in touch</div>
+      <div class="section-title">Let's <span>Connect</span></div>
+      <div class="section-underline"></div>
+      <div class="contact-sub">Looking for a remote Data Analytics intern? Have a question or just want to say hi — drop me a message.</div>
+      <div class="contact-layout">
+
+        <!-- LEFT: Open to work -->
+        <div class="otw-card">
+          <div>
+            <div class="otw-label">✦ Open to work</div>
+            <div class="otw-title">Available for<br>remote internships</div>
+            <div class="otw-sub">Data Analytics · Business Intelligence · SQL &amp; Python · Power BI</div>
+          </div>
+          <div>
+            <div class="otw-icons">
+              <a href="mailto:khaalidashafaana@gmail.com" class="otw-icon-btn" title="Email">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+              </a>
+              <a href="https://linkedin.com/in/shafaana-khaalida-a8816b372" target="_blank" class="otw-icon-btn" title="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="https://github.com/shafaana6" target="_blank" class="otw-icon-btn" title="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+              <a href="tel:+916382283681" class="otw-icon-btn" title="+91 6382283681">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </a>
+            </div>
+            <div class="otw-tags">
+              <span class="otw-tag">Python</span>
+              <span class="otw-tag">SQL</span>
+              <span class="otw-tag">Power BI</span>
+              <span class="otw-tag">Tableau</span>
+              <span class="otw-tag">MySQL</span>
+              <span class="otw-tag">DAX</span>
+              <span class="otw-tag">Remote</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Contact form -->
+        <div class="contact-form-card">
+          <div class="cf-field">
+            <label class="cf-label">Your name</label>
+            <input class="cf-input" type="text" placeholder="e.g. Priya Sharma" id="cf-name"/>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label">Subject</label>
+            <input class="cf-input" type="text" placeholder="e.g. Internship opportunity" id="cf-subject"/>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label">Your email</label>
+            <input class="cf-input" type="email" placeholder="you@example.com" id="cf-email"/>
+          </div>
+          <button class="cf-submit" onclick="handleContact()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send message
+          </button>
+          <div id="cf-msg"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Shafaana Khaalida · Data Analyst Portfolio</div>
+  <div style="display:flex;gap:16px;">
+    <a href="https://github.com/shafaana6" target="_blank" style="color:var(--muted);text-decoration:none;font-size:12px;">GitHub</a>
+    <a href="https://linkedin.com/in/shafaana-khaalida-a8816b372" target="_blank" style="color:var(--muted);text-decoration:none;font-size:12px;">LinkedIn</a>
+    <a href="mailto:khaalidashafaana@gmail.com" style="color:var(--muted);text-decoration:none;font-size:12px;">Email</a>
+  </div>
+</footer>
+
+<script>
+function handleContact(){
+  const name=document.getElementById('cf-name').value.trim();
+  const subject=document.getElementById('cf-subject').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const msg=document.getElementById('cf-msg');
+  if(!name||!subject||!email){msg.style.display='block';msg.style.color='#c0392b';msg.textContent='Please fill in all fields.';return;}
+  window.location.href=`mailto:khaalidashafaana@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hi Shafaana,\n\nMy name is '+name+' ('+email+').\n\n')}`;
+  msg.style.display='block';msg.style.color='#1D9E75';msg.textContent='Opening your mail client...';
+}
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+hamburger.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+function closeMobile(){mobileMenu.classList.remove('open');}
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)current=s.getAttribute('id');});
+  navLinks.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+current)a.classList.add('active');});
+});
+</script>
+</body>
+</html>
