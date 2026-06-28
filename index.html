@@ -31,7 +31,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;border-botto
 .mobile-menu a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:0.5px solid var(--light);}
 .mobile-menu.open{display:flex;}
 
-/* SECTIONS - each fits viewport */
+/* SECTIONS */
 section{height:100vh;display:flex;align-items:center;padding:58px 40px 0;}
 .container{max-width:1100px;margin:0 auto;width:100%;}
 .section-label{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
@@ -103,11 +103,43 @@ section{height:100vh;display:flex;align-items:center;padding:58px 40px 0;}
 /* BLOG */
 #blog{}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-.blog-card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;}
-.blog-badge{display:inline-flex;align-items:center;gap:5px;background:var(--light);color:var(--mid);font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;width:fit-content;}
+.blog-card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform 0.2s,border-color 0.2s;}
+.blog-card:hover{transform:translateY(-3px);border-color:var(--accent);}
+.blog-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;width:fit-content;}
+.blog-badge.published{background:#d0f0e4;color:var(--dark);}
+.blog-badge.coming-soon{background:var(--light);color:var(--mid);}
 .blog-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--dark);line-height:1.4;}
 .blog-desc{font-size:12px;color:var(--muted);line-height:1.65;}
-.blog-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#bbb;margin-top:auto;padding-top:8px;border-top:0.5px solid var(--border);cursor:not-allowed;}
+.blog-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;margin-top:auto;padding-top:8px;border-top:0.5px solid var(--border);}
+.blog-btn.locked{color:#bbb;cursor:not-allowed;}
+.blog-btn.active{color:var(--accent);cursor:pointer;font-weight:500;background:none;border:none;font-family:'Inter',sans-serif;padding-top:8px;border-top:0.5px solid var(--border);text-decoration:none;}
+.blog-btn.active:hover{color:var(--dark);}
+
+/* BLOG MODAL */
+.blog-modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,80,65,0.45);z-index:200;align-items:center;justify-content:center;padding:20px;}
+.blog-modal-overlay.open{display:flex;}
+.blog-modal{background:#fff;border-radius:16px;width:100%;max-width:720px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,0.18);}
+.blog-modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:0.5px solid var(--border);flex-shrink:0;}
+.blog-modal-header-left{display:flex;flex-direction:column;gap:4px;}
+.blog-modal-tag{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:0.8px;text-transform:uppercase;}
+.blog-modal-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;color:var(--dark);}
+.blog-modal-close{width:34px;height:34px;border-radius:9px;background:var(--bg);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);flex-shrink:0;transition:background 0.2s;}
+.blog-modal-close:hover{background:var(--light);}
+.blog-modal-body{overflow-y:auto;padding:28px 32px;flex:1;}
+.blog-modal-body h2{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--dark);margin:28px 0 10px;border-left:3px solid var(--accent);padding-left:12px;}
+.blog-modal-body h2:first-child{margin-top:0;}
+.blog-modal-body p{font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:12px;}
+.blog-modal-body strong{color:var(--dark);}
+.blog-modal-body ul,.blog-modal-body ol{margin:8px 0 14px 20px;}
+.blog-modal-body li{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:4px;}
+.blog-modal-body code{font-family:monospace;font-size:12px;background:var(--bg);border:0.5px solid var(--border);padding:2px 6px;border-radius:4px;color:var(--dark);}
+.blog-modal-body pre{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;margin:12px 0 18px;}
+.blog-modal-body pre code{background:none;border:none;padding:0;font-size:12px;line-height:1.7;}
+.blog-modal-body table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0 18px;}
+.blog-modal-body th{background:var(--light);color:var(--dark);font-weight:600;padding:8px 12px;text-align:left;border:0.5px solid var(--border);}
+.blog-modal-body td{padding:7px 12px;border:0.5px solid var(--border);color:var(--muted);}
+.blog-modal-body .blog-meta{font-size:11px;color:#aaa;margin-bottom:24px;padding-bottom:16px;border-bottom:0.5px solid var(--border);}
+.blog-modal-body hr{border:none;border-top:0.5px solid var(--border);margin:24px 0;}
 
 /* EXPERIENCE */
 #experience{background:#fff;}
@@ -146,9 +178,7 @@ section{height:100vh;display:flex;align-items:center;padding:58px 40px 0;}
 .contact-wrap{width:100%;}
 .contact-sub{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:24px;}
 .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
-
-/* Open to work — LEFT CARD */
-.otw-card{background:var(--dark);border-radius:16px;padding:28px 28px;display:flex;flex-direction:column;justify-content:space-between;height:100%;}
+.otw-card{background:var(--dark);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;height:100%;}
 .otw-label{font-size:10px;color:#5DCAA5;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
 .otw-title{font-family:'Outfit',sans-serif;font-size:26px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px;}
 .otw-sub{font-size:12px;color:#9FE1CB;margin-bottom:20px;}
@@ -157,8 +187,6 @@ section{height:100vh;display:flex;align-items:center;padding:58px 40px 0;}
 .otw-icon-btn:hover{background:rgba(255,255,255,0.2);}
 .otw-tags{display:flex;flex-wrap:wrap;gap:6px;}
 .otw-tag{font-size:11px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,0.12);color:#9FE1CB;font-weight:500;}
-
-/* Contact form — RIGHT CARD */
 .contact-form-card{background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:28px;}
 .cf-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
 .cf-label{font-size:11px;font-weight:600;color:var(--mid);letter-spacing:0.3px;text-transform:uppercase;}
@@ -180,6 +208,7 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
 @media(max-width:900px){
   .proj-grid,.blog-grid,.about-grid,.edu-grid,.skills-grid,.contact-layout{grid-template-columns:1fr;}
   section{height:auto;min-height:100vh;padding:80px 24px 40px;}
+  .blog-modal-body{padding:20px;}
 }
 @media(max-width:640px){
   nav{padding:0 20px;}
@@ -188,13 +217,16 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
   .hero-name{font-size:38px;}
   section{height:auto;min-height:100vh;padding:80px 20px 40px;}
   footer{flex-direction:column;gap:8px;text-align:center;}
+  .blog-modal{max-height:95vh;}
+  .blog-modal-body{padding:16px;}
+  .blog-modal-header{padding:16px;}
 }
 </style>
 </head>
 <body>
 
 <nav id="navbar">
-  <div class="nav-logo">Shafaana <span> Khaalida</span></div>
+  <div class="nav-logo">Shafaana <span>Khaalida</span></div>
   <div class="nav-right">
     <div class="nav-links">
       <a href="#about">About</a>
@@ -223,6 +255,22 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
   <a href="#experience" onclick="closeMobile()">Experience</a>
   <a href="#education" onclick="closeMobile()">Education</a>
   <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- BLOG MODAL -->
+<div class="blog-modal-overlay" id="blogModal" onclick="closeBlogModal(event)">
+  <div class="blog-modal">
+    <div class="blog-modal-header">
+      <div class="blog-modal-header-left">
+        <div class="blog-modal-tag" id="modalTag">Data Analytics</div>
+        <div class="blog-modal-title" id="modalTitle"></div>
+      </div>
+      <button class="blog-modal-close" onclick="closeBlogModalDirect()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="blog-modal-body" id="modalBody"></div>
+  </div>
 </div>
 
 <!-- HERO -->
@@ -399,24 +447,34 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
     <div class="section-title">My <span>Blog</span></div>
     <div class="section-underline"></div>
     <div class="blog-grid">
+
+      <!-- BLOG 1: PUBLISHED -->
       <div class="blog-card">
-        <div class="blog-badge">⏳ Coming soon</div>
+        <div class="blog-badge published">✦ Published</div>
         <div class="blog-title">How I Built an End-to-End IPL Dashboard</div>
         <div class="blog-desc">A deep dive into ETL pipelines, MySQL star schema design, and DAX measures in Power BI — from 1,000+ JSON files to a live dashboard.</div>
-        <div class="blog-btn">🔒 Read article</div>
+        <button class="blog-btn active" onclick="openBlog('ipl')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Read article
+        </button>
       </div>
+
+      <!-- BLOG 2: COMING SOON -->
       <div class="blog-card">
-        <div class="blog-badge">⏳ Coming soon</div>
+        <div class="blog-badge coming-soon">⏳ Coming soon</div>
         <div class="blog-title">SQL Tips Every Beginner Data Analyst Needs</div>
         <div class="blog-desc">Window functions, joins, and subquery patterns I use in every project — explained with real examples from my own datasets.</div>
-        <div class="blog-btn">🔒 Read article</div>
+        <div class="blog-btn locked">🔒 Read article</div>
       </div>
+
+      <!-- BLOG 3: COMING SOON -->
       <div class="blog-card">
-        <div class="blog-badge">⏳ Coming soon</div>
+        <div class="blog-badge coming-soon">⏳ Coming soon</div>
         <div class="blog-title">My Internship Search as a Student Analyst</div>
         <div class="blog-desc">Platforms, cold emails, ATS resumes — everything I learned while applying for remote Data Analytics internships as a second-year student.</div>
-        <div class="blog-btn">🔒 Read article</div>
+        <div class="blog-btn locked">🔒 Read article</div>
       </div>
+
     </div>
   </div>
 </section>
@@ -517,8 +575,6 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
       <div class="section-underline"></div>
       <div class="contact-sub">Looking for a remote Data Analytics intern? Have a question or just want to say hi — drop me a message.</div>
       <div class="contact-layout">
-
-        <!-- LEFT: Open to work -->
         <div class="otw-card">
           <div>
             <div class="otw-label">✦ Open to work</div>
@@ -551,8 +607,6 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
             </div>
           </div>
         </div>
-
-        <!-- RIGHT: Contact form -->
         <div class="contact-form-card">
           <div class="cf-field">
             <label class="cf-label">Your name</label>
@@ -572,7 +626,6 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
           </button>
           <div id="cf-msg"></div>
         </div>
-
       </div>
     </div>
   </div>
@@ -588,6 +641,116 @@ footer{background:#fff;border-top:0.5px solid var(--border);padding:20px 40px;di
 </footer>
 
 <script>
+/* ── BLOG CONTENT ── */
+const blogs = {
+  ipl: {
+    tag: 'Data Analytics · ETL · Power BI',
+    title: 'How I Built an End-to-End IPL Dashboard',
+    html: `
+      <p class="blog-meta">By Shafaana Khaalida &nbsp;·&nbsp; June 2026 &nbsp;·&nbsp; 8 min read</p>
+
+      <p>When I decided to build a data analytics portfolio project, I didn't want to use a clean, pre-packaged CSV from Kaggle and call it a day. I wanted something messy, real, and end-to-end — something that would actually mirror what a data analyst does on the job. That's how the IPL Match Analysis Platform was born.</p>
+
+      <p>Here's the full story: how I went from 1,000+ raw JSON files to a live Power BI dashboard — and everything that broke along the way.</p>
+
+      <hr>
+
+      <h2>The Dataset: Cricsheet JSON Files</h2>
+      <p>Cricsheet is a free, open-source ball-by-ball cricket data repository. Each match is stored as a structured JSON file containing innings, overs, deliveries, player names, venues, dates, and outcomes. For IPL data, this meant over 1,000 individual match files — one per game.</p>
+      <p>The first challenge? None of it was in a table. It was deeply nested JSON, and extracting meaningful rows required careful parsing before I could even think about analysis.</p>
+
+      <hr>
+
+      <h2>Step 1: ETL Pipeline in Python</h2>
+      <p>I used Python (Pandas, JSON, OS libraries) to build the extraction and transformation layer.</p>
+      <p><strong>Extraction</strong> involved looping through every JSON file in the directory, reading it, and pulling out the key fields: match metadata (season, date, venue, teams, toss, result) and delivery-level data (over, ball, batter, bowler, runs, extras, wickets).</p>
+      <p><strong>Transformation</strong> was where the real work happened. Three major data quality issues I had to fix:</p>
+      <ul>
+        <li><strong>Franchise name variants</strong> — "Delhi Daredevils" and "Delhi Capitals" refer to the same franchise but appear under different names across seasons. I built a standardization dictionary to map all historical variants to a single consistent name.</li>
+        <li><strong>Venue standardization</strong> — The same stadium appeared under multiple names (e.g., "Eden Gardens" vs "Eden Gardens, Kolkata"). I cleaned and unified all venue names.</li>
+        <li><strong>Season date corrections</strong> — Some files had incorrect or inconsistent season labels. I cross-referenced dates to assign the correct IPL season year.</li>
+      </ul>
+      <p>After cleaning, I structured the data into flat, normalized tables ready for loading into a database.</p>
+
+      <hr>
+
+      <h2>Step 2: MySQL Star Schema Design</h2>
+      <p>Rather than dumping everything into one flat table, I designed a <strong>star schema</strong> — the standard structure for analytical databases.</p>
+      <table>
+        <tr><th>Table</th><th>Description</th></tr>
+        <tr><td><code>dim_match</code></td><td>Match-level details: date, venue, season, toss, result</td></tr>
+        <tr><td><code>dim_team</code></td><td>Standardized team names and franchise info</td></tr>
+        <tr><td><code>dim_player</code></td><td>Player names and roles</td></tr>
+        <tr><td><code>dim_venue</code></td><td>Ground names and city</td></tr>
+        <tr><td><code>fact_deliveries</code></td><td>Ball-by-ball data: runs, extras, wickets, batter, bowler</td></tr>
+      </table>
+      <p>The <code>fact_deliveries</code> table is the central fact table, with foreign keys linking to all four dimension tables. This design makes queries fast, clean, and easy to extend. I loaded the data using Python's <code>mysql-connector-python</code> library, inserting in batches to handle the volume efficiently.</p>
+
+      <hr>
+
+      <h2>Step 3: SQL Analysis</h2>
+      <p>Before building the dashboard, I ran analytical queries directly in MySQL to validate the data and extract insights:</p>
+      <ul>
+        <li>Top run-scorers and wicket-takers by season</li>
+        <li>Team win rates and toss-to-win correlations</li>
+        <li>Most successful venues by home team advantage</li>
+        <li>Economy rates and strike rates by bowler type</li>
+      </ul>
+      <p>This step is often skipped in tutorials, but it's critical — it's where you catch data issues before they show up as wrong numbers in your dashboard.</p>
+
+      <hr>
+
+      <h2>Step 4: Power BI Dashboard with DAX</h2>
+      <p>I connected Power BI directly to MySQL and built the dashboard on top of the star schema. Key DAX measures I created:</p>
+      <pre><code>Total Runs = SUM(fact_deliveries[runs_batter])
+
+Strike Rate = DIVIDE([Total Runs], [Total Balls Faced], 0) * 100
+
+Economy Rate = DIVIDE([Total Runs Conceded], [Total Overs Bowled], 0)
+
+Win % = DIVIDE(
+  COUNTROWS(FILTER(dim_match, dim_match[winner] = SELECTEDVALUE(dim_team[team_name]))),
+  COUNTROWS(dim_match), 0
+)</code></pre>
+      <p>Dashboard pages included: Season Overview, Batting Leaderboard, Bowling Analysis, Team Performance, and Venue Insights — all connected with slicers for season, team, and venue.</p>
+
+      <hr>
+
+      <h2>What I Learned</h2>
+      <p><strong>Technically:</strong> parsing deeply nested JSON at scale, designing star schemas for analytical use cases, writing DAX measures for ratio-based KPIs, and connecting Power BI to a live MySQL database.</p>
+      <p><strong>On data quality:</strong> Real-world data is never clean. The franchise name mapping and venue standardization alone took more time than I expected — and they're also the most important part. A dashboard built on dirty data gives confident-looking wrong answers, which is worse than no dashboard at all.</p>
+      <p><strong>On process:</strong> The SQL analysis step between loading and visualizing is not optional. Validating your numbers before handing them to a dashboard tool saves enormous debugging time later.</p>
+
+      <hr>
+      <p style="font-size:12px;color:#aaa;">Shafaana is a second-year B.Tech IT student at Mohamed Sathak Engineering College, building toward a career in data analytics. View the project on <a href="https://github.com/shafaana6/cricket-analysis-project" target="_blank" style="color:var(--accent);">GitHub</a>.</p>
+    `
+  }
+};
+
+function openBlog(id) {
+  const blog = blogs[id];
+  if (!blog) return;
+  document.getElementById('modalTag').textContent = blog.tag;
+  document.getElementById('modalTitle').textContent = blog.title;
+  document.getElementById('modalBody').innerHTML = blog.html;
+  document.getElementById('blogModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBlogModal(e) {
+  if (e.target === document.getElementById('blogModal')) closeBlogModalDirect();
+}
+
+function closeBlogModalDirect() {
+  document.getElementById('blogModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeBlogModalDirect();
+});
+
+/* ── CONTACT ── */
 function handleContact(){
   const name=document.getElementById('cf-name').value.trim();
   const subject=document.getElementById('cf-subject').value.trim();
@@ -597,12 +760,18 @@ function handleContact(){
   window.location.href=`mailto:khaalidashafaana@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hi Shafaana,\n\nMy name is '+name+' ('+email+').\n\n')}`;
   msg.style.display='block';msg.style.color='#1D9E75';msg.textContent='Opening your mail client...';
 }
+
+/* ── NAV ── */
 const hamburger=document.getElementById('hamburger');
 const mobileMenu=document.getElementById('mobileMenu');
 hamburger.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
 function closeMobile(){mobileMenu.classList.remove('open');}
+
+/* ── SCROLL ANIMATIONS ── */
 const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
 document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+/* ── ACTIVE NAV ── */
 const sections=document.querySelectorAll('section[id]');
 const navLinks=document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll',()=>{
